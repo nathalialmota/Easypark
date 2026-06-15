@@ -476,7 +476,7 @@ async function buscarVeiculos() {
               textAlign: "center",
             }}
           >
-            EASY PAR
+            EASY PARK
           </h1>
 
           <p
@@ -487,7 +487,7 @@ async function buscarVeiculos() {
               textAlign: "center",
             }}
           >
-            Sistema Intel
+            Sistema inteligente de gestão de estacionamento
           </p>
 
           {!ehAdmin &&
