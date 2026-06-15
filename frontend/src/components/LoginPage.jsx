@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import logo from "../assets/logo.png";
 
 const API_URL =
   import.meta.env.VITE_API_URL;
@@ -89,26 +90,70 @@ async function cadastrarUsuario() {
         }}
       >
 
-        <h1
+        <div
           style={{
-            color: "#FFD600",
             textAlign: "center",
-            fontSize: "48px",
-            marginBottom: "10px",
+            marginBottom: "45px",
           }}
         >
-          EASY PARK
-        </h1>
 
-        <p
-          style={{
-            color: "#777",
-            textAlign: "center",
-            marginBottom: "40px",
-          }}
-        >
-          Sistema Inteligente
-        </p>
+          <img
+            src={logo}
+            alt="Easy Park"
+            style={{
+              width: "180px",
+              display: "block",
+              margin: "0 auto 25px",
+              objectFit: "contain",
+              filter:
+                "drop-shadow(0 0 20px rgba(255,214,0,0.25))",
+            }}
+          />
+
+          <div
+            style={{
+              width: "95px",
+              height: "8px",
+              borderTop: "4px solid #FFD600",
+              borderRadius: "50%",
+              margin: "0 auto 20px",
+              transform: "skewX(-35deg)",
+            }}
+          />
+
+          <h1
+            style={{
+              margin: 0,
+              color: "#FFF",
+              fontSize: "42px",
+              fontWeight: "800",
+              letterSpacing: "1px",
+              lineHeight: "50px",
+            }}
+          >
+            EASY
+            <span
+              style={{
+                color: "#FFD600",
+              }}
+            >
+              {" "}
+              PARK
+            </span>
+          </h1>
+
+          <p
+            style={{
+              color: "#777",
+              marginTop: "12px",
+              fontSize: "12px",
+              letterSpacing: "3px",
+            }}
+          >
+            GESTÃO INTELIGENTE
+          </p>
+
+        </div>
 
     {!modoCadastro ? (
 

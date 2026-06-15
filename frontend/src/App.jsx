@@ -24,6 +24,7 @@ function App() {
 
   const [vagas, setVagas] = useState([]);
   const [tickets, setTickets] = useState([]);
+  const [veiculos, setVeiculos] = useState([]);
 
   const [paginaAtual, setPaginaAtual] =
     useState("dashboard");
@@ -195,6 +196,44 @@ function App() {
 
   }
 
+  /* BUSCAR VEÍCULOS */
+
+async function buscarVeiculos() {
+
+  try {
+
+    const usuarioLogado =
+      JSON.parse(
+        localStorage.getItem(
+          "easypark-usuario"
+        )
+      );
+
+    if (!usuarioLogado) {
+
+      setVeiculos([]);
+
+      return;
+
+    }
+
+    const response =
+      await axios.get(
+        `${API_URL}/vehicles/${usuarioLogado.id}`
+      );
+
+    setVeiculos(
+      response.data
+    );
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+}
+
   /* AUTO REFRESH */
 
   useEffect(() => {
@@ -212,12 +251,14 @@ function App() {
 
     buscarVagas();
     buscarTickets();
+    buscarVeiculos();
 
     const intervalo =
       setInterval(() => {
 
         buscarVagas();
         buscarTickets();
+        buscarVeiculos();
 
       }, 2000);
 
@@ -435,7 +476,7 @@ function App() {
               textAlign: "center",
             }}
           >
-            EASY PARK
+            EASY PAR
           </h1>
 
           <p
@@ -446,7 +487,7 @@ function App() {
               textAlign: "center",
             }}
           >
-            Sistema Inteligente de Gestão de Estacionamento
+            Sistema Intel
           </p>
 
           {!ehAdmin &&
@@ -551,7 +592,7 @@ function App() {
         setPlaca={setPlaca}
         confirmarEntrada={confirmarEntrada}
         setModalAberto={setModalAberto}
-        // veiculos={veiculos}
+        veiculos={veiculos}
       />
 
       <SaidaModal

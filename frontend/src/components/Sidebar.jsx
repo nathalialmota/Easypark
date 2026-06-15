@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logo from "../assets/logo.png";
 
 import {
   MdDashboard,
@@ -93,6 +94,20 @@ function Sidebar({
             marginBottom: "70px",
           }}
         >
+
+          <img
+            src={logo}
+            alt="Easy Park"
+            style={{
+              width: "140px",
+              display: "block",
+              margin: "25px auto 0",
+              objectFit: "contain",
+              filter:
+                "drop-shadow(0 0 15px rgba(255,214,0,0.25))",
+            }}
+          />
+
           <div
             style={{
               width: "95px",
@@ -100,7 +115,7 @@ function Sidebar({
               borderTop:
                 "4px solid #FFD600",
               borderRadius: "50%",
-              marginBottom: "10px",
+              margin: "25px auto 15px",
               transform:
                 "skewX(-35deg)",
             }}
@@ -114,6 +129,7 @@ function Sidebar({
               fontWeight: "800",
               letterSpacing: "1px",
               lineHeight: "34px",
+              textAlign: "center",
             }}
           >
             EASY
@@ -133,10 +149,13 @@ function Sidebar({
               marginTop: "8px",
               fontSize: "11px",
               letterSpacing: "2px",
+              textAlign: "center",
             }}
           >
             GESTÃO INTELIGENTE
           </p>
+
+
         </div>
 
         {/* MENU */}
