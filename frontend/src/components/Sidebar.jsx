@@ -12,6 +12,14 @@ import {
   MdLightMode,
 } from "react-icons/md";
 
+import {
+  FaUserCircle,
+  FaCar,
+  FaParking,
+  FaClipboardList,
+  FaCreditCard,
+} from "react-icons/fa";
+
 function Sidebar({
   setPaginaAtual,
   paginaAtual,
@@ -282,7 +290,8 @@ function Sidebar({
                   )
                 }
               >
-                👤 Minha Conta
+                <FaUserCircle />
+                <span>Minha Conta</span>
               </button>
 
               <button
@@ -299,7 +308,8 @@ function Sidebar({
                 )
               }
             >
-              🚗 Meus Veículos
+              <FaCar />
+              <span>Meus Veículos</span>
             </button>
 
               <button
@@ -316,7 +326,8 @@ function Sidebar({
                   )
                 }
               >
-                🚗 Estacionamento
+                <FaParking />
+                <span>Estacionamento</span>
               </button>
 
               <button
@@ -333,7 +344,8 @@ function Sidebar({
                   )
                 }
               >
-                📋 Histórico
+                <FaClipboardList />
+                <span>Histórico</span>
               </button>
 
               <button
@@ -350,7 +362,8 @@ function Sidebar({
                   )
                 }
               >
-                💳 Pagamentos
+                <FaCreditCard />
+                <span>Pagamentos</span>
               </button>
             </>
           )}
